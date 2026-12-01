@@ -1,0 +1,92 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wp-content-mcp"
+version = "0.1.0"
+description = "MCP server for WordPress content — let Claude (Desktop, Code, Cursor) write, edit and publish posts and pages via natural language. No plugin needed."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE", "LICENSE-COMMERCIAL.md"]
+authors = [
+    { name = "Nick Aldewereld", email = "nick@easeo.nl" },
+]
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "wordpress",
+    "cms",
+    "blog",
+    "content",
+    "claude",
+    "anthropic",
+    "ai",
+    "automation",
+    "seo",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP :: Site Management",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Utilities",
+    "Natural Language :: Dutch",
+    "Natural Language :: English",
+    "Typing :: Typed",
+]
+dependencies = [
+    "mcp>=1.0,<2",
+    "httpx>=0.25",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "respx>=0.21",
+    "build>=1.0",
+    "twine>=5.0",
+]
+
+[project.scripts]
+wp-content-mcp = "wp_content_mcp.server:run"
+
+[project.urls]
+Homepage = "https://easeo.nl/diensten/wordpress-mcp"
+Documentation = "https://easeo.nl/diensten/wordpress-mcp"
+Repository = "https://github.com/NickAldewereld/wp-content-mcp"
+Issues = "https://github.com/NickAldewereld/wp-content-mcp/issues"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["wp_content_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/wp_content_mcp",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/LICENSE",
+    "/LICENSE-COMMERCIAL.md",
+    "/pyproject.toml",
+]
+exclude = [
+    "*.zip",
+    ".venv",
+    "__pycache__",
+    "*.pyc",
+]
