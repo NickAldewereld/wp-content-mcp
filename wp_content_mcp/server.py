@@ -360,6 +360,11 @@ async def upload_media(file_path: str, alt_text: str | None = None, title: str |
 # --------------------------------------------------------------------------
 
 
+def _refuse_force(*payloads: dict[str, Any] | None) -> None:
+    if any(str((p or {}).get("force", "")).lower() in ("1", "true", "yes") for p in payloads):
+        raise WordPressError("Permanent delete (force=true) is not allowed; use trash_post, WordPress keeps it 30 days.", code="force_not_allowed")
+
+
 @mcp.tool()
 async def wp_request(method: str, path: str, params: dict[str, Any] | None = None, body: dict[str, Any] | None = None) -> str:
     """Call any WordPress REST API endpoint directly.
@@ -369,8 +374,11 @@ async def wp_request(method: str, path: str, params: dict[str, Any] | None = Non
         path: Path below /wp-json/, e.g. "wp/v2/users", "wp/v2/settings", "wp/v2/comments".
         params: Query-string parameters.
         body: JSON body for writes.
+
+    Permanent deletes (force=true) are refused: deleting goes through the trash.
     """
     try:
+        _refuse_force(params, body)
         data = await _get_client().request(method, path, params=params, json=body)
     except WordPressError as e:
         return _error(e)
