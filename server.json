@@ -1,0 +1,43 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.NickAldewereld/wp-content-mcp",
+  "title": "WordPress Content",
+  "description": "Write, edit and publish WordPress posts and pages via AI. No plugin needed.",
+  "version": "0.1.1",
+  "websiteUrl": "https://easeo.nl/diensten/wordpress-mcp",
+  "repository": {
+    "url": "https://github.com/NickAldewereld/wp-content-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "wp-content-mcp",
+      "version": "0.1.1",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "WP_URL",
+          "description": "Your site URL, e.g. https://example.com",
+          "isRequired": true,
+          "isSecret": false
+        },
+        {
+          "name": "WP_USERNAME",
+          "description": "WordPress username",
+          "isRequired": true,
+          "isSecret": false
+        },
+        {
+          "name": "WP_APP_PASSWORD",
+          "description": "WordPress Application Password",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

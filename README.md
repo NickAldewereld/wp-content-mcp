@@ -1,5 +1,9 @@
 # wp-content-mcp
 
+<!-- mcp-name: io.github.NickAldewereld/wp-content-mcp -->
+
+[![wp-content-mcp MCP server](https://glama.ai/mcp/servers/NickAldewereld/wp-content-mcp/badges/score.svg)](https://glama.ai/mcp/servers/NickAldewereld/wp-content-mcp)
+
 MCP server for WordPress content — let an AI assistant (Claude Desktop,
 Claude Code, Cursor, …) write blog posts and news, edit existing pages,
 manage categories and tags and upload images, through natural language.

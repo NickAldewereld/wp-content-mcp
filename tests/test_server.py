@@ -167,3 +167,9 @@ async def test_not_logged_in_gets_hint(api: str) -> None:
     respx.get(api).respond(401, json={"code": "rest_not_logged_in", "message": "You are not currently logged in."})
     out = json.loads(await _unwrap(server.whoami)())
     assert out["hint"] == server.NOT_LOGGED_IN_HINT
+
+
+@pytest.mark.parametrize("params, body", [({"force": "true"}, None), (None, {"force": True}), ({"force": 1}, None)])
+async def test_wp_request_refuses_force_delete(params, body) -> None:
+    out = json.loads(await _unwrap(server.wp_request)("DELETE", "wp/v2/media/5", params=params, body=body))
+    assert out["code"] == "force_not_allowed"

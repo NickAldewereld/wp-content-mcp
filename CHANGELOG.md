@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here.
 
+## [0.1.1] - 2026-12-30
+
+### Added
+- Listed in the official MCP Registry as `io.github.NickAldewereld/wp-content-mcp` (`server.json`, ownership marker in the README, publish step in the release workflow).
+
+### Changed
+- `wp_request` refuses permanent deletes (`force=true` in params or body). Deleting always goes through the trash, where WordPress keeps items for 30 days.
+
 ## [0.1.0] - 2026-12-01
 
 Initial release.
